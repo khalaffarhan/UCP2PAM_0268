@@ -34,3 +34,15 @@ class AuthRepository(
         )
     }
 
+    suspend fun register(
+        username: String,
+        email: String,
+        password: String
+    ): Result<BaseResponse<UserData>> {
+        return safeApiCall { api.register(RegisterRequest(username, email, password)) }
+    }
+
+    suspend fun logout() {
+        tokenManager.clearSession()
+    }
+}
