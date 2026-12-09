@@ -31,3 +31,15 @@ interface ApiService {
     @GET("hewan/{id}")
     suspend fun getHewanById(@Path("id") id: Int): Response<BaseResponse<Hewan>>
 
+    @POST("hewan")
+    suspend fun createHewan(@Body request: HewanRequest): Response<BaseResponse<Hewan>>
+
+    @PUT("hewan/{id}")
+    suspend fun updateHewan(
+        @Path("id") id: Int,
+        @Body request: HewanRequest
+    ): Response<BaseResponse<Hewan>>
+
+    @DELETE("hewan/{id}")
+    suspend fun deleteHewan(@Path("id") id: Int): Response<BaseResponse<Unit>>
+}
