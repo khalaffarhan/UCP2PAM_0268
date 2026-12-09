@@ -24,3 +24,10 @@ interface ApiService {
     @POST("auth/register")
     suspend fun register(@Body request: RegisterRequest): Response<BaseResponse<UserData>>
 
+    // ---------- HEWAN (butuh token) ----------
+    @GET("hewan")
+    suspend fun getAllHewan(): Response<BaseResponse<List<Hewan>>>
+
+    @GET("hewan/{id}")
+    suspend fun getHewanById(@Path("id") id: Int): Response<BaseResponse<Hewan>>
+
